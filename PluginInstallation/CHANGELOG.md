@@ -3,6 +3,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [3.8.8](https://github.com/packlink-dev/prestashop_module/compare/v3.8.7...v3.8.8)
+### Fixed
+- Packlink shipping statuses mapped to "None" no longer set the order status to an empty (0) state; the order keeps its current status
+- Order status updates no longer fail on PHP 8+ when the order status mapping has never been saved
+
 ## [3.8.7](https://github.com/packlink-dev/prestashop_module/compare/v3.8.6...v3.8.7)
 ### Changed
 - Added compatibility with PrestaShop 9.2

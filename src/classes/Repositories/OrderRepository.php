@@ -26,6 +26,10 @@ class OrderRepository
      */
     public function updateOrderState($orderId, $stateId)
     {
+        if ($stateId <= 0) {
+            return;
+        }
+
         $order = $this->getOrder($orderId);
 
         if ((int)$order->getCurrentState() !== $stateId) {

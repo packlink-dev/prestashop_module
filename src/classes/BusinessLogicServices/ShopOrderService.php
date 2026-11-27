@@ -92,12 +92,18 @@ class ShopOrderService implements \Packlink\BusinessLogic\Order\Interfaces\ShopO
 
         /** @var ConfigurationService $configService */
         $configService = ServiceRegister::getService(Configuration::CLASS_NAME);
-        $statusMappings = $configService->getOrderStatusMappings();
+        $statusMappings = $configService->getOrderStatusMappings() ?: array();
 
-        if (array_key_exists($shippingStatus, $statusMappings)) {
-            $repository->updateOrderState((int)$orderId, (int)$statusMappings[$shippingStatus]);
-        } else {
+        if (!array_key_exists($shippingStatus, $statusMappings)) {
             Logger::logWarning(TranslationUtility::__('Order status mapping not found.'), 'Integration');
+
+            return;
+        }
+
+        // A status mapped to "None" is stored as an empty value and must leave the order state untouched.
+        $stateId = (int)$statusMappings[$shippingStatus];
+        if ($stateId > 0) {
+            $repository->updateOrderState((int)$orderId, $stateId);
         }
     }
 
