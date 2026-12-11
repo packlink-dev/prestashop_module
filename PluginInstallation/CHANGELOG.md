@@ -3,6 +3,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [3.9.0](https://github.com/packlink-dev/prestashop_module/compare/v3.8.8...v3.9.0)
+### Changed
+- "Register me" now opens the Packlink PRO registration page for the selected country in a new tab, since Packlink accounts can only be created on Packlink PRO (MFA) (upgrades the packlink/integration-core shared library)
+### Removed
+- The embedded registration form and its admin controller
+
 ## [3.8.8](https://github.com/packlink-dev/prestashop_module/compare/v3.8.7...v3.8.8)
 ### Fixed
 - Packlink shipping statuses mapped to "None" no longer set the order status to an empty (0) state; the order keeps its current status
