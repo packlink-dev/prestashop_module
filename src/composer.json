@@ -2,7 +2,7 @@
   "name": "packlink/prestashop",
   "description": "Packlink Shipping PrestaShop plugin",
   "type": "library",
-  "version": "3.8.8",
+  "version": "3.9.0",
   "repositories": [
     {
       "type": "vcs",
@@ -13,7 +13,7 @@
   "minimum-stability": "dev",
   "require": {
     "php": ">=7.0",
-    "packlink/integration-core": "4.4.3",
+    "packlink/integration-core": "4.6.0",
     "ext-json": "*",
     "ext-curl": "*",
     "ext-zip": "*",

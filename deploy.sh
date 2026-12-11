@@ -59,6 +59,9 @@ rm -rf packlink/vendor/setasign/fpdf/tutorial/
 rm -rf packlink/views/countries/toCSV.php
 rm -rf packlink/views/countries/fromCSV.php
 rm -rf packlink/views/countries/translations.csv
+# Registration happens on Packlink PRO; the embedded form is not used.
+rm -rf packlink/views/templates/core/register.html
+rm -rf packlink/views/js/core/RegisterController.js
 
 echo -e "\e[32mSTEP 4:\e[0m Adapt the plugin to the PrestaShop validator"
 echo -e "\e[32mSTEP 4.1:\e[0m Adding PS version check in every PHP file"

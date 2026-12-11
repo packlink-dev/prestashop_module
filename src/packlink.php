@@ -55,7 +55,7 @@ class Packlink extends CarrierModule
         $this->module_key = 'a7a3a395043ca3a09d703f7d1c74a107';
         $this->name = 'packlink';
         $this->tab = 'shipping_logistics';
-        $this->version = '3.8.8';
+        $this->version = '3.9.0';
         $this->author = $this->l('Packlink Shipping S.L.');
         $this->need_instance = 0;
         $this->ps_versions_compliancy = array('min' => '1.6.0.14', 'max' => '9.2.99');
@@ -1362,7 +1362,6 @@ class Packlink extends CarrierModule
                 $this->getPathUri() . 'views/js/core/PageControllerFactory.js?v=' . $this->version,
                 $this->getPathUri() . 'views/js/core/PickShippingServiceController.js?v=' . $this->version,
                 $this->getPathUri() . 'views/js/core/PricePolicyController.js?v=' . $this->version,
-                $this->getPathUri() . 'views/js/core/RegisterController.js?v=' . $this->version,
                 $this->getPathUri() . 'views/js/core/RegisterModalController.js?v=' . $this->version,
                 $this->getPathUri() . 'views/js/core/ResponseService.js?v=' . $this->version,
                 $this->getPathUri() . 'views/js/core/ServiceCountriesModalController.js?v=' . $this->version,
@@ -1476,9 +1475,6 @@ class Packlink extends CarrierModule
             'pl-login-page' => array(
                 'pl-main-page-holder' => Tools::file_get_contents($baseDir . 'login.html'),
             ),
-            'pl-register-page' => array(
-                'pl-main-page-holder' => Tools::file_get_contents($baseDir . 'register.html'),
-            ),
             'pl-register-modal' => Tools::file_get_contents($baseDir . 'register-modal.html'),
             'pl-onboarding-welcome-page' => array(
                 'pl-main-page-holder' => Tools::file_get_contents($baseDir . 'onboarding-welcome.html'),
@@ -1542,12 +1538,8 @@ class Packlink extends CarrierModule
         return array(
             'login' => array(
                 'submit' => $this->getAction('Login', 'login'),
-                'listOfCountriesUrl' => $this->getAction('RegistrationRegions', 'getRegions'),
+                'listOfCountriesUrl' => $this->getAction('RegistrationRegions', 'getRegistrationLinks'),
                 'logoPath' => '', // Not used. Logos are retrieved based on the base resource url.
-            ),
-            'register' => array(
-                'getRegistrationData' => $this->getAction('Registration', 'getRegisterData'),
-                'submit' => $this->getAction('Registration', 'register'),
             ),
             'onboarding-state' => array(
                 'getState' => $this->getAction('Onboarding', 'getCurrentState'),
