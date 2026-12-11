@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [3.9.0](https://github.com/packlink-dev/prestashop_module/compare/v3.8.8...v3.9.0)
 ### Changed
-- "Register me" now opens the Packlink PRO registration page for the selected country in a new tab, since Packlink accounts can only be created on Packlink PRO (MFA) (upgrades the packlink/integration-core shared library)
+- "Register me" now opens the Packlink PRO registration page for the selected country, in the admin's language, in a new tab, since Packlink accounts can only be created on Packlink PRO (MFA) (upgrades the packlink/integration-core shared library to 4.6.0)
 ### Removed
 - The embedded registration form and its admin controller
 
