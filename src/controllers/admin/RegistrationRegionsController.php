@@ -1,6 +1,7 @@
 <?php
 
 use Packlink\PrestaShop\Classes\Utility\PacklinkPrestaShopUtility;
+use Packlink\BusinessLogic\Controllers\RegistrationLinkController as BaseRegistrationLinkController;
 use Packlink\BusinessLogic\Controllers\RegistrationRegionsController as BaseRegistrationRegionsController;
 
 /** @noinspection PhpIncludeInspection */
@@ -19,5 +20,15 @@ class RegistrationRegionsController extends PacklinkBaseController
         $controller = new BaseRegistrationRegionsController();
 
         PacklinkPrestaShopUtility::dieDtoEntities($controller->getRegions());
+    }
+
+    /**
+     * Returns registration countries with their Packlink PRO registration URLs.
+     */
+    public function displayAjaxGetRegistrationLinks()
+    {
+        $controller = new BaseRegistrationLinkController();
+
+        PacklinkPrestaShopUtility::dieJson($controller->getRegistrationLinks());
     }
 }

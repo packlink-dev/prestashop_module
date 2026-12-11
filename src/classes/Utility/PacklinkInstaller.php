@@ -62,7 +62,6 @@ class PacklinkInstaller
         'Login',
         'ModuleState',
         'Onboarding',
-        'Registration',
         'RegistrationRegions',
         'ShippingZones',
         'SystemInfo',
